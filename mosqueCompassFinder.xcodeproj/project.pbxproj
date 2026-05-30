@@ -9,14 +9,15 @@
 /* Begin PBXBuildFile section */
 		7158446D2FC9595200D9A804 /* mosqueCompassFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7158446C2FC9595200D9A804 /* mosqueCompassFinderApp.swift */; };
 		7158446F2FC9595200D9A804 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7158446E2FC9595200D9A804 /* ContentView.swift */; };
-		715844962FC9595400D9A804 /* MosqueCompassViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844952FC9595400D9A804 /* MosqueCompassViewModel.swift */; };
-		715844982FC9595400D9A804 /* CompassView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844972FC9595400D9A804 /* CompassView.swift */; };
 		715844712FC9595300D9A804 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 715844702FC9595300D9A804 /* Assets.xcassets */; };
-		7158449C2FC9595500D9A804 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7158449B2FC9595500D9A804 /* PrivacyInfo.xcprivacy */; };
 		715844742FC9595300D9A804 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 715844732FC9595300D9A804 /* Preview Assets.xcassets */; };
 		7158447E2FC9595300D9A804 /* mosqueCompassFinderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7158447D2FC9595300D9A804 /* mosqueCompassFinderTests.swift */; };
 		715844882FC9595300D9A804 /* mosqueCompassFinderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844872FC9595300D9A804 /* mosqueCompassFinderUITests.swift */; };
 		7158448A2FC9595300D9A804 /* mosqueCompassFinderUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844892FC9595300D9A804 /* mosqueCompassFinderUITestsLaunchTests.swift */; };
+		715844962FC9595400D9A804 /* MosqueCompassViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844952FC9595400D9A804 /* MosqueCompassViewModel.swift */; };
+		7158449E2FC9595600D9A804 /* MapItem+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7158449D2FC9595600D9A804 /* MapItem+Helpers.swift */; };
+		715844982FC9595400D9A804 /* CompassView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715844972FC9595400D9A804 /* CompassView.swift */; };
+		7158449C2FC9595500D9A804 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7158449B2FC9595500D9A804 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,16 +41,17 @@
 		715844692FC9595200D9A804 /* mosqueCompassFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = mosqueCompassFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7158446C2FC9595200D9A804 /* mosqueCompassFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mosqueCompassFinderApp.swift; sourceTree = "<group>"; };
 		7158446E2FC9595200D9A804 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		715844952FC9595400D9A804 /* MosqueCompassViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosqueCompassViewModel.swift; sourceTree = "<group>"; };
-		715844972FC9595400D9A804 /* CompassView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassView.swift; sourceTree = "<group>"; };
 		715844702FC9595300D9A804 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		7158449B2FC9595500D9A804 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		715844732FC9595300D9A804 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		715844792FC9595300D9A804 /* mosqueCompassFinderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mosqueCompassFinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7158447D2FC9595300D9A804 /* mosqueCompassFinderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mosqueCompassFinderTests.swift; sourceTree = "<group>"; };
 		715844832FC9595300D9A804 /* mosqueCompassFinderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = mosqueCompassFinderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		715844872FC9595300D9A804 /* mosqueCompassFinderUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mosqueCompassFinderUITests.swift; sourceTree = "<group>"; };
 		715844892FC9595300D9A804 /* mosqueCompassFinderUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = mosqueCompassFinderUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		715844952FC9595400D9A804 /* MosqueCompassViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MosqueCompassViewModel.swift; sourceTree = "<group>"; };
+		7158449D2FC9595600D9A804 /* MapItem+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MapItem+Helpers.swift"; sourceTree = "<group>"; };
+		715844972FC9595400D9A804 /* CompassView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassView.swift; sourceTree = "<group>"; };
+		7158449B2FC9595500D9A804 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -104,6 +106,7 @@
 				7158446E2FC9595200D9A804 /* ContentView.swift */,
 				715844972FC9595400D9A804 /* CompassView.swift */,
 				715844952FC9595400D9A804 /* MosqueCompassViewModel.swift */,
+				7158449D2FC9595600D9A804 /* MapItem+Helpers.swift */,
 				7158449B2FC9595500D9A804 /* PrivacyInfo.xcprivacy */,
 				715844702FC9595300D9A804 /* Assets.xcassets */,
 				715844722FC9595300D9A804 /* Preview Content */,
@@ -199,8 +202,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1540;
-				LastUpgradeCheck = 1540;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					715844682FC9595200D9A804 = {
 						CreatedOnToolsVersion = 15.4;
@@ -270,6 +273,7 @@
 				7158446F2FC9595200D9A804 /* ContentView.swift in Sources */,
 				715844982FC9595400D9A804 /* CompassView.swift in Sources */,
 				715844962FC9595400D9A804 /* MosqueCompassViewModel.swift in Sources */,
+				7158449E2FC9595600D9A804 /* MapItem+Helpers.swift in Sources */,
 				7158446D2FC9595200D9A804 /* mosqueCompassFinderApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -432,7 +436,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"mosqueCompassFinder/Preview Content\"";
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				ENABLE_PREVIEWS = YES;
@@ -466,7 +470,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"mosqueCompassFinder/Preview Content\"";
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				ENABLE_PREVIEWS = YES;
@@ -500,7 +504,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
@@ -520,7 +524,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
@@ -539,7 +543,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
@@ -557,7 +561,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = P8VFA3LLV7;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;

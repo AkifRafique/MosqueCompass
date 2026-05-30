@@ -3,7 +3,6 @@
 //  mosqueCompassFinder
 //
 
-import Contacts
 import CoreLocation
 import MapKit
 import SwiftUI
@@ -117,8 +116,8 @@ final class MosqueCompassViewModel: NSObject, ObservableObject {
 
             if let mapItem = await Self.searchNearestMosque(near: userLocation) {
                 mosqueMapItem = mapItem
-                mosqueCoordinate = mapItem.placemark.coordinate
-                mosqueAddress = Self.formattedAddress(for: mapItem)
+                mosqueCoordinate = mapItem.resolvedCoordinate
+                mosqueAddress = mapItem.resolvedDisplayAddress
                 updateDerivedValues()
                 isReady = true
             }
@@ -162,52 +161,12 @@ final class MosqueCompassViewModel: NSObject, ObservableObject {
         guard let mapItems = response?.mapItems, !mapItems.isEmpty else { return nil }
 
         let nearest = mapItems.min { lhs, rhs in
-            let lhsLocation = CLLocation(
-                latitude: lhs.placemark.coordinate.latitude,
-                longitude: lhs.placemark.coordinate.longitude
-            )
-            let rhsLocation = CLLocation(
-                latitude: rhs.placemark.coordinate.latitude,
-                longitude: rhs.placemark.coordinate.longitude
-            )
+            let lhsLocation = CLLocation(latitude: lhs.resolvedCoordinate.latitude, longitude: lhs.resolvedCoordinate.longitude)
+            let rhsLocation = CLLocation(latitude: rhs.resolvedCoordinate.latitude, longitude: rhs.resolvedCoordinate.longitude)
             return location.distance(from: lhsLocation) < location.distance(from: rhsLocation)
         }
 
         return nearest
-    }
-
-    private static func formattedAddress(for mapItem: MKMapItem) -> String {
-        let placemark = mapItem.placemark
-
-        if let postalAddress = placemark.postalAddress {
-            return CNPostalAddressFormatter.string(from: postalAddress, style: .mailingAddress)
-                .replacingOccurrences(of: "\n", with: ", ")
-        }
-
-        var lines: [String] = []
-        if let name = mapItem.name, !name.isEmpty {
-            lines.append(name)
-        }
-
-        let street = [placemark.subThoroughfare, placemark.thoroughfare]
-            .compactMap { $0 }
-            .joined(separator: " ")
-        if !street.isEmpty {
-            lines.append(street)
-        }
-
-        let cityLine = [placemark.locality, placemark.administrativeArea, placemark.postalCode]
-            .compactMap { $0 }
-            .joined(separator: ", ")
-        if !cityLine.isEmpty {
-            lines.append(cityLine)
-        }
-
-        if let title = placemark.title, !title.isEmpty, lines.isEmpty {
-            return title
-        }
-
-        return lines.joined(separator: ", ")
     }
 
     static func bearing(from: CLLocationCoordinate2D, to: CLLocationCoordinate2D) -> Double {
