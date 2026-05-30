@@ -13,6 +13,8 @@ final class MosqueCompassViewModel: NSObject, ObservableObject {
     @Published private(set) var distanceFeet: Int?
     @Published private(set) var deviceHeading: Double = 0
     @Published private(set) var relativeBearing: Double = 0
+    @Published private(set) var relativeQiblaBearing: Double = 0
+    @Published private(set) var hasQibla = false
     @Published private(set) var isReady = false
     @Published private(set) var mosqueAddress: String?
 
@@ -21,7 +23,13 @@ final class MosqueCompassViewModel: NSObject, ObservableObject {
     private var mosqueCoordinate: CLLocationCoordinate2D?
     private var mosqueMapItem: MKMapItem?
     private var mosqueBearing: Double?
+    private var qiblaBearing: Double?
     private var isSearching = false
+
+    private static let kaabaCoordinate = CLLocationCoordinate2D(
+        latitude: 21.422487,
+        longitude: 39.826206
+    )
 
     func openInAppleMaps() {
         mosqueMapItem?.openInMaps(launchOptions: [
@@ -58,17 +66,46 @@ final class MosqueCompassViewModel: NSObject, ObservableObject {
         )
         mosqueBearing = bearing
 
-        if let heading = locationManager.heading?.trueHeading, heading >= 0 {
-            applyRelativeBearing(deviceHeading: heading)
-        } else if let heading = locationManager.heading?.magneticHeading {
-            applyRelativeBearing(deviceHeading: heading)
+        if let heading = currentDeviceHeading {
+            applyRelativeBearings(deviceHeading: heading)
         }
     }
 
-    private func applyRelativeBearing(deviceHeading heading: Double) {
+    private var currentDeviceHeading: Double? {
+        if let heading = locationManager.heading?.trueHeading, heading >= 0 {
+            return heading
+        }
+        if let heading = locationManager.heading?.magneticHeading {
+            return heading
+        }
+        return nil
+    }
+
+    private func updateQiblaBearing() {
+        guard let userLocation else {
+            qiblaBearing = nil
+            hasQibla = false
+            return
+        }
+
+        qiblaBearing = Self.bearing(from: userLocation.coordinate, to: Self.kaabaCoordinate)
+        hasQibla = true
+
+        if let heading = currentDeviceHeading {
+            relativeQiblaBearing = Self.normalizedDegrees(qiblaBearing! - heading)
+        }
+    }
+
+    private func applyRelativeBearings(deviceHeading heading: Double) {
         deviceHeading = heading
-        guard let mosqueBearing else { return }
-        relativeBearing = Self.normalizedDegrees(mosqueBearing - heading)
+
+        if let mosqueBearing {
+            relativeBearing = Self.normalizedDegrees(mosqueBearing - heading)
+        }
+
+        if let qiblaBearing {
+            relativeQiblaBearing = Self.normalizedDegrees(qiblaBearing - heading)
+        }
     }
 
     private func findNearestMosqueIfNeeded() {
@@ -206,6 +243,7 @@ extension MosqueCompassViewModel: CLLocationManagerDelegate {
         guard let location = locations.last else { return }
         Task { @MainActor in
             userLocation = location
+            updateQiblaBearing()
             findNearestMosqueIfNeeded()
             updateDerivedValues()
         }
@@ -214,7 +252,7 @@ extension MosqueCompassViewModel: CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
         Task { @MainActor in
             let heading = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
-            applyRelativeBearing(deviceHeading: heading)
+            applyRelativeBearings(deviceHeading: heading)
         }
     }
 

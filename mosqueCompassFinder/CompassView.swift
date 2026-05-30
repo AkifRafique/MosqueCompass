@@ -8,6 +8,9 @@ import SwiftUI
 struct CompassView: View {
     let heading: Double
     let relativeBearing: Double
+    let relativeQiblaBearing: Double
+    let showMosque: Bool
+    let showQibla: Bool
 
     private let size: CGFloat = 280
 
@@ -21,9 +24,17 @@ struct CompassView: View {
                 .rotationEffect(.degrees(-heading))
                 .animation(.easeOut(duration: 0.2), value: heading)
 
-            MosqueArrow()
-                .rotationEffect(.degrees(relativeBearing))
-                .animation(.easeOut(duration: 0.2), value: relativeBearing)
+            if showQibla {
+                QiblaMarker()
+                    .rotationEffect(.degrees(relativeQiblaBearing))
+                    .animation(.easeOut(duration: 0.2), value: relativeQiblaBearing)
+            }
+
+            if showMosque {
+                MosqueArrow()
+                    .rotationEffect(.degrees(relativeBearing))
+                    .animation(.easeOut(duration: 0.2), value: relativeBearing)
+            }
         }
         .frame(width: size, height: size)
     }
@@ -46,6 +57,31 @@ private struct CompassRose: View {
                 .foregroundStyle(.white.opacity(0.9))
                 .offset(y: -92)
         }
+    }
+}
+
+private struct QiblaMarker: View {
+    var body: some View {
+        VStack(spacing: 4) {
+            Image(systemName: "moon.stars.fill")
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 0.98, green: 0.82, blue: 0.35),
+                            Color(red: 0.85, green: 0.62, blue: 0.15)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .shadow(color: Color(red: 0.95, green: 0.75, blue: 0.2).opacity(0.35), radius: 6)
+
+            Text("Qibla")
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color(red: 0.95, green: 0.78, blue: 0.35))
+        }
+        .offset(y: -78)
     }
 }
 

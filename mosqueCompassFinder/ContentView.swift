@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var viewModel = MosqueCompassViewModel()
+    @AppStorage("showQibla") private var showQibla = true
     @AppStorage("showMosqueAddress") private var showMosqueAddress = false
 
     var body: some View {
@@ -19,9 +20,12 @@ struct ContentView: View {
 
                 CompassView(
                     heading: viewModel.deviceHeading,
-                    relativeBearing: viewModel.relativeBearing
+                    relativeBearing: viewModel.relativeBearing,
+                    relativeQiblaBearing: viewModel.relativeQiblaBearing,
+                    showMosque: viewModel.isReady,
+                    showQibla: viewModel.hasQibla && showQibla
                 )
-                .opacity(viewModel.isReady ? 1 : 0.35)
+                .opacity(viewModel.hasQibla || viewModel.isReady ? 1 : 0.35)
 
                 if let feet = viewModel.distanceFeet {
                     Text("\(feet.formatted()) ft")
@@ -39,6 +43,11 @@ struct ContentView: View {
                 Spacer()
 
                 VStack(spacing: 12) {
+                    Toggle("Show Qibla", isOn: $showQibla)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.85))
+                        .tint(Color(red: 0.95, green: 0.75, blue: 0.25))
+
                     Toggle("Show address", isOn: $showMosqueAddress)
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.white.opacity(0.85))
